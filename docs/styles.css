@@ -1,0 +1,269 @@
+:root {
+  --bg: #f6f4ee;
+  --fg: #1f2419;
+  --muted: #6b7163;
+  --accent: #4a7c34;
+  --accent-light: #b8d2a3;
+  --warn: #c97a3b;
+  --card: #ffffff;
+  --border: #e2dfd2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --fg: #e8e6dc;
+    --muted: #8a9388;
+    --accent: #8bc56e;
+    --accent-light: #4a7c34;
+    --warn: #e29c5e;
+    --card: #1e2422;
+    --border: #2c332e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-serif, Georgia, "Iowan Old Style", serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.offline-banner {
+  background: var(--warn);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.offline-banner strong {
+  font-weight: 600;
+}
+
+.offline-banner span {
+  margin-left: 0.5rem;
+  opacity: 0.9;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0.5rem 0 1rem;
+}
+
+.meta {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  background: var(--border);
+}
+
+.hero-placeholder {
+  width: 100%;
+  height: 360px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+.hero-emoji {
+  font-size: 3.5rem;
+}
+
+.hero-placeholder p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.card .label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card .value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  margin-top: 0.2rem;
+}
+
+.card .status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.card.ok .value {
+  color: var(--accent);
+}
+
+.card.warn .value,
+.card.warn .status {
+  color: var(--warn);
+}
+
+.assessment {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.assessment p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.chart-cell {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  height: 220px;
+  box-shadow: var(--shadow);
+}
+
+#poems-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.poem {
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+.poem h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+}
+
+.poem .body {
+  white-space: pre-wrap;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+}
+
+#gallery-grid figure {
+  margin: 0;
+}
+
+#gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+#gallery-grid figcaption {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.25rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

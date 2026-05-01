@@ -1,0 +1,11 @@
+# Pi-side: HTTP server + sensors + actuators. Install on the Pi only.
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+adafruit-circuitpython-dht>=4.0.0
+adafruit-circuitpython-bh1750>=1.1.0
+adafruit-circuitpython-ads1x15>=2.4.0
+adafruit-blinka>=8.0.0
+gpiozero>=2.0
+python-kasa>=0.7.0
+python-dotenv>=1.0.0
+# picamera2 is installed system-wide via apt (python3-picamera2) — see SETUP.md.

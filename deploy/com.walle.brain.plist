@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.walle.brain</string>
+
+  <!-- Replace WALLE_REPO and WALLE_USER with absolute paths via install-mac.sh. -->
+  <key>WorkingDirectory</key>
+  <string>WALLE_REPO</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>WALLE_REPO/.venv/bin/python</string>
+    <string>-m</string>
+    <string>src.brain</string>
+    <string>--once</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Fire every 30 minutes. launchd sleeps until the next interval. -->
+  <key>StartInterval</key>
+  <integer>1800</integer>
+
+  <!-- Run once at load too, so we don't wait 30 min for the first cycle. -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>WALLE_REPO/data/brain.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>WALLE_REPO/data/brain.stderr.log</string>
+</dict>
+</plist>

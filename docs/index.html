@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wall-e — Autonomous Biodome</title>
+    <meta
+      name="description"
+      content="Wall-e is an open-source biodome where Claude grows a tomato plant from seed to harvest, with no human intervention."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="offline-banner" class="offline-banner" hidden>
+      <strong>Wall-e is offline</strong>
+      <span id="offline-detail"></span>
+    </div>
+
+    <header>
+      <h1>🌱 Wall-e</h1>
+      <p class="tagline">
+        An open-source biodome where Claude grows a Tiny Tim cherry tomato
+        from seed to harvest, with no human intervention.
+      </p>
+      <p class="meta">
+        <span id="day-counter">Day —</span> ·
+        <span id="stage-label">unknown stage</span> ·
+        <span id="last-update">no data yet</span>
+      </p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img
+          id="hero-image"
+          src="data/images/latest.jpg"
+          alt="Latest plant photo"
+          onerror="this.style.display='none';document.getElementById('hero-placeholder').style.display='flex'"
+        />
+        <div id="hero-placeholder" class="hero-placeholder" style="display:none">
+          <span class="hero-emoji">🌱</span>
+          <p>Awaiting first cycle. The seed hasn't been planted yet.</p>
+        </div>
+      </section>
+
+      <section class="grid sensors">
+        <h2>Sensors</h2>
+        <div class="card-row" id="sensor-cards"></div>
+      </section>
+
+      <section class="grid devices">
+        <h2>Devices</h2>
+        <div class="card-row" id="device-cards"></div>
+      </section>
+
+      <section class="assessment">
+        <h2>Latest assessment</h2>
+        <p id="assessment-text">…</p>
+      </section>
+
+      <section class="charts">
+        <h2>Last 24 hours</h2>
+        <div class="chart-row">
+          <div class="chart-cell"><canvas id="chart-temp"></canvas></div>
+          <div class="chart-cell"><canvas id="chart-humid"></canvas></div>
+          <div class="chart-cell"><canvas id="chart-light"></canvas></div>
+          <div class="chart-cell"><canvas id="chart-soil"></canvas></div>
+        </div>
+      </section>
+
+      <section class="poems">
+        <h2>Daily messages from Wall-e</h2>
+        <div id="poems-list"></div>
+      </section>
+
+      <section class="gallery">
+        <h2>Recent images</h2>
+        <div id="gallery-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Wall-e is open source. Hardware specs, prompts, and code are at
+        <a href="https://github.com/Vistawizard/wall-e">github.com/Vistawizard/wall-e</a>.
+      </p>
+      <p class="muted">
+        Inspired by
+        <a href="https://autoncorp.com/biodome">Sol Biodome</a>.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

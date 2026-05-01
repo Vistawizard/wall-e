@@ -1,0 +1,5 @@
+# Brain-side: cycle runner. Install on the Mac Studio.
+# Reasoning happens via Claude Code subprocess — no anthropic SDK needed.
+requests>=2.31.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0

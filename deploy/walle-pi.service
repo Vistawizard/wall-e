@@ -1,0 +1,21 @@
+[Unit]
+Description=Wall-e Pi HTTP service (sensors + actuators)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=walle
+WorkingDirectory=/home/walle/wall-e
+EnvironmentFile=/home/walle/wall-e/.env
+ExecStart=/home/walle/wall-e/.venv/bin/uvicorn src.pi_server:app --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Pi Zero 2 W is RAM-constrained (512MB). Cap so a runaway can't OOM the device.
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

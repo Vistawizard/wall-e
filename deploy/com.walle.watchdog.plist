@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.walle.watchdog</string>
+
+  <key>WorkingDirectory</key>
+  <string>WALLE_REPO</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>WALLE_REPO/.venv/bin/python</string>
+    <string>-m</string>
+    <string>src.watchdog</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Every 5 minutes -->
+  <key>StartInterval</key>
+  <integer>300</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>WALLE_REPO/data/watchdog.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>WALLE_REPO/data/watchdog.stderr.log</string>
+</dict>
+</plist>

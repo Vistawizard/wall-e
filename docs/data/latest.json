@@ -1,0 +1,18 @@
+{
+  "timestamp": null,
+  "day": null,
+  "stage": "pre-planting",
+  "sensors": {
+    "air_temp_c": null,
+    "humidity_pct": null,
+    "light_lux": null,
+    "soil_moisture_pct": null,
+    "water_level_ok": null
+  },
+  "decision": {
+    "lamp_on": false,
+    "fan_on": false,
+    "pump_on_seconds": 0,
+    "assessment": "Wall-e hasn't started yet. The first cycle will run once the Pi is powered up and the seed is planted."
+  }
+}
